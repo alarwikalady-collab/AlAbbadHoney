@@ -10,5 +10,10 @@ workflows:
         script: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
       - name: Build APK
         script: gradle assembleDebug
+      - name: Collect APK
+        script: |
+          APK_PATH=$(find "$CM_BUILD_DIR/AlAbbadAndroid/app/build/outputs" -type f -name "*.apk" -print -quit)
+          test -n "$APK_PATH"
+          cp "$APK_PATH" "$CM_BUILD_DIR/AlAbbadHoney.apk"
     artifacts:
-      - AlAbbadAndroid/app/build/outputs/apk/debug/*.apk
+      - /Users/builder/clone/AlAbbadHoney.apk
