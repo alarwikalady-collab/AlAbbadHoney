@@ -3,7 +3,7 @@ workflows:
   android-honey:
     name: AlAbbad Honey APK
     max_build_duration: 60
-    instance_type: linux_x2
+instance_type: mac_mini_m2
     working_directory: AlAbbadAndroid
     scripts:
       - name: Set Android SDK
